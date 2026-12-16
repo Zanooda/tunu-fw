@@ -41,6 +41,7 @@
 #include <stdio.h>
 #include "virtual_motor.h"
 #include "foc_math.h"
+#include "foc_input_limit.h"
 
 // Private variables
 static volatile bool m_dccal_done = false;
@@ -3653,15 +3654,10 @@ void mcpwm_foc_adc_int_handler(void *p, uint32_t flags) {
 		id_set_tmp = utils_max_abs(id_set_tmp, -motor_now->m_i_fw_set);
 		iq_set_tmp -= SIGN(mod_q) * motor_now->m_i_fw_set * conf_now->foc_fw_q_current_factor;
 
-		// Apply current limits
-		// TODO: Consider D axis current for the input current as well. Currently this is done using
-		// l_in_current_map_start in update_override_limits.
-		const float mod_q_inv = 1.0 / mod_q;
-		if (mod_q > 0.001) {
-			utils_truncate_number(&iq_set_tmp, conf_now->lo_in_current_min * mod_q_inv, conf_now->lo_in_current_max * mod_q_inv);
-		} else if (mod_q < -0.001) {
-			utils_truncate_number(&iq_set_tmp, conf_now->lo_in_current_max * mod_q_inv, conf_now->lo_in_current_min * mod_q_inv);
-		}
+		// Apply current limits. The input current includes the d-axis term from MTPA and
+		// field weakening, so iq gets what is left of the input current limit after it.
+		iq_set_tmp = foc_limit_iq_input_current(iq_set_tmp, id_set_tmp, state_now->mod_d_filter, mod_q,
+				conf_now->lo_in_current_min, conf_now->lo_in_current_max);
 
 		if (mod_q > 0.0) {
 			utils_truncate_number(&iq_set_tmp, conf_now->lo_current_min, conf_now->lo_current_max);
@@ -3812,6 +3808,9 @@ void mcpwm_foc_adc_int_handler(void *p, uint32_t flags) {
 		UTILS_NAN_ZERO(state_now->mod_q_filter);
 		UTILS_LP_FAST(state_now->mod_q_filter, state_now->mod_q, 0.2);
 		utils_truncate_number_abs((float*)&state_now->mod_q_filter, 1.0);
+		UTILS_NAN_ZERO(state_now->mod_d_filter);
+		UTILS_LP_FAST(state_now->mod_d_filter, state_now->mod_d, 0.2);
+		utils_truncate_number_abs((float*)&state_now->mod_d_filter, 1.0);
 	}
 
 	// Calculate duty cycle
@@ -4705,6 +4704,8 @@ static void control_current(motor_all_state_t *motor, float dt) {
 	state_m->mod_q = state_m->vq * voltage_normalize;
 	UTILS_NAN_ZERO(state_m->mod_q_filter);
 	UTILS_LP_FAST(state_m->mod_q_filter, state_m->mod_q, 0.2);
+	UTILS_NAN_ZERO(state_m->mod_d_filter);
+	UTILS_LP_FAST(state_m->mod_d_filter, state_m->mod_d, 0.2);
 
 	// TODO: Have a look at this?
 #ifdef HW_HAS_INPUT_CURRENT_SENSOR
