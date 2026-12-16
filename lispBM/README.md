@@ -4024,6 +4024,17 @@ The following selection of app and motor parameters can be read and set from Lis
 'l-in-current-min       ; Minimum input current in A (a negative value)
 'l-in-current-max       ; Maximum input current in A
 'l-abs-current-max      ; Abs max current in A
+'l-in-current-map-start ; Input current fraction where the motor current map starts (TUNU)
+'l-in-current-map-filter ; Filter constant for the mapped input current (TUNU)
+'l-battery-regen-cut-start ; Start limiting regen at this battery voltage in V (TUNU)
+'l-battery-regen-cut-end ; Regen fully cut at this battery voltage in V (TUNU)
+'l-temp-fet-start       ; MOSFET temperature where current limiting starts (TUNU)
+'l-temp-fet-end         ; MOSFET temperature where the current is cut (TUNU)
+'l-duty-start           ; Duty fraction where current limiting starts (TUNU)
+'l-max-erpm-fbrake      ; Max ERPM for full brake (TUNU)
+'l-max-erpm-fbrake-cc   ; Max ERPM for full brake in current control (TUNU)
+'m-current-backoff-gain ; Current backoff gain (TUNU)
+'cc-ramp-step-max       ; Maximum current step per control cycle (TUNU)
 'l-min-erpm             ; Minimum ERPM (a negative value)
 'l-max-erpm             ; Maximum ERPM
 'l-erpm-start           ; Start limiting current at this fraction of max ERPM
@@ -4153,6 +4164,16 @@ The following selection of app and motor parameters can be read and set from Lis
 'foc-hfi-voltage-max    ; HFI voltage (V) at max current
 'foc-sl-erpm            ; Full sensorless control (Added in FW 6.05)
 'foc-sl-erpm-start      ; Start sensorless transition here (Added in FW 6.05)
+'foc-hall-interp-erpm   ; Hall interpolation starts above this ERPM (TUNU)
+'foc-sat-comp           ; Saturation compensation factor (TUNU)
+'foc-sat-comp-mode      ; Saturation compensation mode (TUNU)
+'foc-current-filter-const ; Current filter constant (TUNU)
+'foc-observer-gain-slow ; Observer gain factor at low speed (TUNU)
+'foc-pll-kp             ; Speed PLL Kp (TUNU)
+'foc-pll-ki             ; Speed PLL Ki (TUNU)
+'foc-start-curr-dec     ; Start current decrease factor (TUNU)
+'foc-start-curr-dec-rpm ; Start current decrease ERPM (TUNU)
+'m-hall-extra-samples   ; Extra hall sensor samples (TUNU)
 'foc-hall-t0            ; Hall table index 0 (Added in FW 6.05)
 'foc-hall-t1            ; Hall table index 1 (Added in FW 6.05)
 'foc-hall-t2            ; Hall table index 2 (Added in FW 6.05)
