@@ -154,6 +154,27 @@ typedef struct {
 	lbm_uint l_current_max_scale;
 	lbm_uint l_in_current_min;
 	lbm_uint l_in_current_max;
+	lbm_uint l_in_current_map_start;
+	lbm_uint l_in_current_map_filter;
+	lbm_uint l_battery_regen_cut_start;
+	lbm_uint l_battery_regen_cut_end;
+	lbm_uint l_temp_fet_start;
+	lbm_uint l_temp_fet_end;
+	lbm_uint l_duty_start;
+	lbm_uint l_max_erpm_fbrake;
+	lbm_uint l_max_erpm_fbrake_cc;
+	lbm_uint m_current_backoff_gain;
+	lbm_uint cc_ramp_step_max;
+	lbm_uint foc_hall_interp_erpm;
+	lbm_uint foc_sat_comp;
+	lbm_uint foc_sat_comp_mode;
+	lbm_uint foc_current_filter_const;
+	lbm_uint foc_observer_gain_slow;
+	lbm_uint foc_pll_kp;
+	lbm_uint foc_pll_ki;
+	lbm_uint foc_start_curr_dec;
+	lbm_uint foc_start_curr_dec_rpm;
+	lbm_uint m_hall_extra_samples;
 	lbm_uint l_abs_current_max;
 	lbm_uint l_min_erpm;
 	lbm_uint l_max_erpm;
@@ -487,6 +508,48 @@ static bool compare_symbol(lbm_uint sym, lbm_uint *comp) {
 			lbm_add_symbol_const("l-in-current-min", comp);
 		} else if (comp == &syms_vesc.l_in_current_max) {
 			lbm_add_symbol_const("l-in-current-max", comp);
+		} else if (comp == &syms_vesc.l_in_current_map_start) {
+			lbm_add_symbol_const("l-in-current-map-start", comp);
+		} else if (comp == &syms_vesc.l_in_current_map_filter) {
+			lbm_add_symbol_const("l-in-current-map-filter", comp);
+		} else if (comp == &syms_vesc.l_battery_regen_cut_start) {
+			lbm_add_symbol_const("l-battery-regen-cut-start", comp);
+		} else if (comp == &syms_vesc.l_battery_regen_cut_end) {
+			lbm_add_symbol_const("l-battery-regen-cut-end", comp);
+		} else if (comp == &syms_vesc.l_temp_fet_start) {
+			lbm_add_symbol_const("l-temp-fet-start", comp);
+		} else if (comp == &syms_vesc.l_temp_fet_end) {
+			lbm_add_symbol_const("l-temp-fet-end", comp);
+		} else if (comp == &syms_vesc.l_duty_start) {
+			lbm_add_symbol_const("l-duty-start", comp);
+		} else if (comp == &syms_vesc.l_max_erpm_fbrake) {
+			lbm_add_symbol_const("l-max-erpm-fbrake", comp);
+		} else if (comp == &syms_vesc.l_max_erpm_fbrake_cc) {
+			lbm_add_symbol_const("l-max-erpm-fbrake-cc", comp);
+		} else if (comp == &syms_vesc.m_current_backoff_gain) {
+			lbm_add_symbol_const("m-current-backoff-gain", comp);
+		} else if (comp == &syms_vesc.cc_ramp_step_max) {
+			lbm_add_symbol_const("cc-ramp-step-max", comp);
+		} else if (comp == &syms_vesc.foc_hall_interp_erpm) {
+			lbm_add_symbol_const("foc-hall-interp-erpm", comp);
+		} else if (comp == &syms_vesc.foc_sat_comp) {
+			lbm_add_symbol_const("foc-sat-comp", comp);
+		} else if (comp == &syms_vesc.foc_sat_comp_mode) {
+			lbm_add_symbol_const("foc-sat-comp-mode", comp);
+		} else if (comp == &syms_vesc.foc_current_filter_const) {
+			lbm_add_symbol_const("foc-current-filter-const", comp);
+		} else if (comp == &syms_vesc.foc_observer_gain_slow) {
+			lbm_add_symbol_const("foc-observer-gain-slow", comp);
+		} else if (comp == &syms_vesc.foc_pll_kp) {
+			lbm_add_symbol_const("foc-pll-kp", comp);
+		} else if (comp == &syms_vesc.foc_pll_ki) {
+			lbm_add_symbol_const("foc-pll-ki", comp);
+		} else if (comp == &syms_vesc.foc_start_curr_dec) {
+			lbm_add_symbol_const("foc-start-curr-dec", comp);
+		} else if (comp == &syms_vesc.foc_start_curr_dec_rpm) {
+			lbm_add_symbol_const("foc-start-curr-dec-rpm", comp);
+		} else if (comp == &syms_vesc.m_hall_extra_samples) {
+			lbm_add_symbol_const("m-hall-extra-samples", comp);
 		} else if (comp == &syms_vesc.l_abs_current_max) {
 			lbm_add_symbol_const("l-abs-current-max", comp);
 		} else if (comp == &syms_vesc.l_min_erpm) {
@@ -3829,6 +3892,39 @@ static lbm_value ext_conf_set(lbm_value *args, lbm_uint argn) {
 	} else if (compare_symbol(name, &syms_vesc.l_in_current_max)) {
 		mcconf->l_in_current_max = lbm_dec_as_float(args[1]);
 		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.l_in_current_map_start)) {
+		mcconf->l_in_current_map_start = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.l_in_current_map_filter)) {
+		mcconf->l_in_current_map_filter = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.l_battery_regen_cut_start)) {
+		mcconf->l_battery_regen_cut_start = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.l_battery_regen_cut_end)) {
+		mcconf->l_battery_regen_cut_end = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.l_temp_fet_start)) {
+		mcconf->l_temp_fet_start = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.l_temp_fet_end)) {
+		mcconf->l_temp_fet_end = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.l_duty_start)) {
+		mcconf->l_duty_start = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.l_max_erpm_fbrake)) {
+		mcconf->l_max_erpm_fbrake = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.l_max_erpm_fbrake_cc)) {
+		mcconf->l_max_erpm_fbrake_cc = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.m_current_backoff_gain)) {
+		mcconf->m_current_backoff_gain = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
+	} else if (compare_symbol(name, &syms_vesc.cc_ramp_step_max)) {
+		mcconf->cc_ramp_step_max = lbm_dec_as_float(args[1]);
+		changed_mc = 1;
 	} else if (compare_symbol(name, &syms_vesc.l_abs_current_max)) {
 		mcconf->l_abs_current_max = lbm_dec_as_float(args[1]);
 		changed_mc = 1;
@@ -4049,6 +4145,36 @@ static lbm_value ext_conf_set(lbm_value *args, lbm_uint argn) {
 			changed_mc = 2;
 		} else if (compare_symbol(name, &syms_vesc.foc_sl_erpm)) {
 			mcconf->foc_sl_erpm = lbm_dec_as_float(args[1]);
+			changed_mc = 2;
+		} else if (compare_symbol(name, &syms_vesc.foc_hall_interp_erpm)) {
+			mcconf->foc_hall_interp_erpm = lbm_dec_as_float(args[1]);
+			changed_mc = 2;
+		} else if (compare_symbol(name, &syms_vesc.foc_sat_comp)) {
+			mcconf->foc_sat_comp = lbm_dec_as_float(args[1]);
+			changed_mc = 2;
+		} else if (compare_symbol(name, &syms_vesc.foc_sat_comp_mode)) {
+			mcconf->foc_sat_comp_mode = lbm_dec_as_i32(args[1]);
+			changed_mc = 2;
+		} else if (compare_symbol(name, &syms_vesc.foc_current_filter_const)) {
+			mcconf->foc_current_filter_const = lbm_dec_as_float(args[1]);
+			changed_mc = 2;
+		} else if (compare_symbol(name, &syms_vesc.foc_observer_gain_slow)) {
+			mcconf->foc_observer_gain_slow = lbm_dec_as_float(args[1]);
+			changed_mc = 2;
+		} else if (compare_symbol(name, &syms_vesc.foc_pll_kp)) {
+			mcconf->foc_pll_kp = lbm_dec_as_float(args[1]);
+			changed_mc = 2;
+		} else if (compare_symbol(name, &syms_vesc.foc_pll_ki)) {
+			mcconf->foc_pll_ki = lbm_dec_as_float(args[1]);
+			changed_mc = 2;
+		} else if (compare_symbol(name, &syms_vesc.foc_start_curr_dec)) {
+			mcconf->foc_start_curr_dec = lbm_dec_as_float(args[1]);
+			changed_mc = 2;
+		} else if (compare_symbol(name, &syms_vesc.foc_start_curr_dec_rpm)) {
+			mcconf->foc_start_curr_dec_rpm = lbm_dec_as_float(args[1]);
+			changed_mc = 2;
+		} else if (compare_symbol(name, &syms_vesc.m_hall_extra_samples)) {
+			mcconf->m_hall_extra_samples = lbm_dec_as_i32(args[1]);
 			changed_mc = 2;
 		} else if (compare_symbol(name, &syms_vesc.foc_sl_erpm_start)) {
 			mcconf->foc_sl_erpm_start = lbm_dec_as_float(args[1]);
@@ -4376,6 +4502,48 @@ static lbm_value ext_conf_get(lbm_value *args, lbm_uint argn) {
 		res = lbm_enc_float(mcconf->l_in_current_min);
 	} else if (compare_symbol(name, &syms_vesc.l_in_current_max)) {
 		res = lbm_enc_float(mcconf->l_in_current_max);
+	} else if (compare_symbol(name, &syms_vesc.l_in_current_map_start)) {
+		res = lbm_enc_float(mcconf->l_in_current_map_start);
+	} else if (compare_symbol(name, &syms_vesc.l_in_current_map_filter)) {
+		res = lbm_enc_float(mcconf->l_in_current_map_filter);
+	} else if (compare_symbol(name, &syms_vesc.l_battery_regen_cut_start)) {
+		res = lbm_enc_float(mcconf->l_battery_regen_cut_start);
+	} else if (compare_symbol(name, &syms_vesc.l_battery_regen_cut_end)) {
+		res = lbm_enc_float(mcconf->l_battery_regen_cut_end);
+	} else if (compare_symbol(name, &syms_vesc.l_temp_fet_start)) {
+		res = lbm_enc_float(mcconf->l_temp_fet_start);
+	} else if (compare_symbol(name, &syms_vesc.l_temp_fet_end)) {
+		res = lbm_enc_float(mcconf->l_temp_fet_end);
+	} else if (compare_symbol(name, &syms_vesc.l_duty_start)) {
+		res = lbm_enc_float(mcconf->l_duty_start);
+	} else if (compare_symbol(name, &syms_vesc.l_max_erpm_fbrake)) {
+		res = lbm_enc_float(mcconf->l_max_erpm_fbrake);
+	} else if (compare_symbol(name, &syms_vesc.l_max_erpm_fbrake_cc)) {
+		res = lbm_enc_float(mcconf->l_max_erpm_fbrake_cc);
+	} else if (compare_symbol(name, &syms_vesc.m_current_backoff_gain)) {
+		res = lbm_enc_float(mcconf->m_current_backoff_gain);
+	} else if (compare_symbol(name, &syms_vesc.cc_ramp_step_max)) {
+		res = lbm_enc_float(mcconf->cc_ramp_step_max);
+	} else if (compare_symbol(name, &syms_vesc.foc_hall_interp_erpm)) {
+		res = lbm_enc_float(mcconf->foc_hall_interp_erpm);
+	} else if (compare_symbol(name, &syms_vesc.foc_sat_comp)) {
+		res = lbm_enc_float(mcconf->foc_sat_comp);
+	} else if (compare_symbol(name, &syms_vesc.foc_sat_comp_mode)) {
+		res = lbm_enc_i(mcconf->foc_sat_comp_mode);
+	} else if (compare_symbol(name, &syms_vesc.foc_current_filter_const)) {
+		res = lbm_enc_float(mcconf->foc_current_filter_const);
+	} else if (compare_symbol(name, &syms_vesc.foc_observer_gain_slow)) {
+		res = lbm_enc_float(mcconf->foc_observer_gain_slow);
+	} else if (compare_symbol(name, &syms_vesc.foc_pll_kp)) {
+		res = lbm_enc_float(mcconf->foc_pll_kp);
+	} else if (compare_symbol(name, &syms_vesc.foc_pll_ki)) {
+		res = lbm_enc_float(mcconf->foc_pll_ki);
+	} else if (compare_symbol(name, &syms_vesc.foc_start_curr_dec)) {
+		res = lbm_enc_float(mcconf->foc_start_curr_dec);
+	} else if (compare_symbol(name, &syms_vesc.foc_start_curr_dec_rpm)) {
+		res = lbm_enc_float(mcconf->foc_start_curr_dec_rpm);
+	} else if (compare_symbol(name, &syms_vesc.m_hall_extra_samples)) {
+		res = lbm_enc_i(mcconf->m_hall_extra_samples);
 	} else if (compare_symbol(name, &syms_vesc.l_abs_current_max)) {
 		res = lbm_enc_float(mcconf->l_abs_current_max);
 	} else if (compare_symbol(name, &syms_vesc.l_min_erpm)) {
