@@ -301,9 +301,9 @@
 #endif
 
 // Setting limits
-#define HW_LIM_CURRENT			-280.0, 280.0
-#define HW_LIM_CURRENT_IN		-50.0, 150.0
-#define HW_LIM_CURRENT_ABS		0.0, 310.0
+#define HW_LIM_CURRENT			-600.0, 600.0
+#define HW_LIM_CURRENT_IN		-500.0, 500.0
+#define HW_LIM_CURRENT_ABS		0.0, 700.0
 #define HW_LIM_VIN			7.0, 75.0
 #define HW_LIM_ERPM			-200e3, 200e3
 #define HW_LIM_DUTY_MIN			0.0, 0.1
